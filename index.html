@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e9ecef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="쌀집계산기" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <title>쌀집계산기</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calc-card">
+      <header class="topbar">
+        <h1>쌀집계산기</h1>
+        <span class="digit-badge">14</span>
+      </header>
+
+      <section class="display-panel">
+        <div class="indicator-row">
+          <div class="left-indicators">
+            <span id="ind-gt" class="indicator">GT</span>
+            <span id="ind-k" class="indicator">K</span>
+            <span id="ind-m" class="indicator">M</span>
+          </div>
+          <span id="op-indicator" class="op-indicator">&nbsp;</span>
+        </div>
+        <div id="display" class="display">0</div>
+      </section>
+
+      <section class="switch-row">
+        <div class="switch-labels">
+          <span>F CUT 5/4</span>
+          <span>4 3 2 1 0 ADD2 / F</span>
+        </div>
+        <div class="switch-controls">
+          <div id="rounding" class="segmented"></div>
+          <div id="decimal" class="segmented"></div>
+        </div>
+      </section>
+
+      <section class="keypad-wrap">
+        <div class="left-pad">
+          <div class="key-row four">
+            <button data-action="log" class="key soft">log</button>
+            <button data-action="ln" class="key soft">ln</button>
+            <button data-action="sqrt" class="key soft">√</button>
+            <button data-action="backspace" class="key soft">◀</button>
+          </div>
+          <div class="key-row four">
+            <button data-action="mc" class="key soft">MC</button>
+            <button data-action="mr" class="key soft">MR</button>
+            <button data-action="mminus" class="key soft">M−</button>
+            <button data-action="mplus" class="key soft">M+</button>
+          </div>
+          <div class="key-row four">
+            <button data-action="sign" class="key soft">±</button>
+            <button data-digit="7" class="key light">7</button>
+            <button data-digit="8" class="key light">8</button>
+            <button data-digit="9" class="key light">9</button>
+          </div>
+          <div class="key-row four">
+            <button data-action="ce" class="key accent accent-text">C</button>
+            <button data-digit="4" class="key light">4</button>
+            <button data-digit="5" class="key light">5</button>
+            <button data-digit="6" class="key light">6</button>
+          </div>
+          <div class="key-row four">
+            <button data-action="ac" class="key accent accent-text">AC</button>
+            <button data-digit="1" class="key light">1</button>
+            <button data-digit="2" class="key light">2</button>
+            <button data-digit="3" class="key light">3</button>
+          </div>
+          <div class="key-row four">
+            <button data-digit="0" class="key light">0</button>
+            <button data-action="doublezero" class="key light">00</button>
+            <button data-digit="." class="key light">.</button>
+            <button data-action="equals" class="key soft">=</button>
+          </div>
+        </div>
+        <div class="right-pad">
+          <button data-action="gt" class="key soft">GT</button>
+          <button data-op="÷" class="key op">÷</button>
+          <button data-op="×" class="key op">×</button>
+          <button data-op="−" class="key op">−</button>
+          <button data-op="+" class="key op tall">+</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

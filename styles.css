@@ -1,0 +1,111 @@
+
+:root {
+  --bg1: #f5f5f5;
+  --bg2: #e5e7eb;
+  --card: #ffffff;
+  --display: #d4e5d4;
+  --text: #111111;
+  --muted: rgba(17,17,17,.32);
+  --soft: #e6e8ed;
+  --light: #f8f8fa;
+  --op: #7d828c;
+  --op2: #70757f;
+  --accent: #f2f2f5;
+  --accent-text: #d05d8f;
+  --shadow: 0 12px 26px rgba(0,0,0,.10);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  color: var(--text);
+  background: linear-gradient(to bottom, var(--bg1), var(--bg2));
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+body { min-height: 100svh; }
+html, body, .app-shell, .calc-card, .display-panel, .keypad-wrap, .left-pad, .right-pad, .key-row, .key {
+  touch-action: manipulation;
+}
+
+.key, .seg-btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app-shell {
+  min-height: 100svh;
+  padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.calc-card {
+  width: min(460px, 100%);
+  background: var(--card);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; }
+.topbar h1 { margin:0; font-size: 22px; font-weight: 700; }
+.digit-badge { font-size: 17px; font-weight: 600; color: #666; }
+.display-panel { display:flex; flex-direction:column; gap:8px; margin-bottom: 10px; }
+.indicator-row { display:flex; justify-content:space-between; align-items:center; padding:0 8px; min-height: 20px; }
+.left-indicators { display:flex; gap:10px; }
+.indicator { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; font-weight:700; color: var(--muted); }
+.indicator.on { color: #111; }
+.op-indicator { width:28px; text-align:right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:17px; font-weight:700; color: rgba(17,17,17,.72); }
+.display {
+  min-height: 73px;
+  max-height: 73px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding: 10px;
+  background: var(--display);
+  border-radius: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.switch-row { display:flex; flex-direction:column; gap:10px; margin-bottom: 12px; }
+.switch-labels { display:flex; justify-content:space-between; gap:8px; color:#6b7280; font-size: 11px; }
+.switch-controls { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.segmented {
+  display:grid; gap:4px; padding:3px; border-radius: 12px; background: #f3f4f6;
+}
+.segmented.rounding { grid-template-columns: repeat(3, 1fr); }
+.segmented.decimal { grid-template-columns: repeat(7, 1fr); }
+.seg-btn {
+  border: none; background: transparent; border-radius: 9px; padding: 7px 4px; font-size: 12px; cursor:pointer;
+}
+.seg-btn.active { background: white; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-weight: 700; }
+.keypad-wrap { display:grid; grid-template-columns: 1fr auto; gap: 12px; }
+.left-pad { display:flex; flex-direction:column; gap: 10px; }
+.right-pad { display:flex; flex-direction:column; gap: 10px; width: calc((100% - 36px) / 5); min-width: 66px; }
+.key-row.four { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.key {
+  border:none; border-radius:14px; min-height: 58px; font-size: 24px; font-weight: 500; cursor:pointer;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
+}
+.key:active { transform: translateY(1px); }
+.key.light { background: var(--light); }
+.key.soft { background: var(--soft); }
+.key.op { background: var(--op); color:#fff; }
+.key.op.tall { background: var(--op2); min-height: 126px; flex: 1; }
+.key.accent { background: var(--accent); }
+.key.accent-text { color: var(--accent-text); }
+
+@media (max-width: 420px) {
+  .calc-card { padding: 14px; border-radius: 22px; }
+  .display { font-size: 28px; }
+  .key { min-height: 54px; font-size: 22px; }
+  .key.op.tall { min-height: 118px; }
+  .switch-labels { font-size: 10px; }
+  .seg-btn { font-size: 11px; padding: 7px 2px; }
+}
